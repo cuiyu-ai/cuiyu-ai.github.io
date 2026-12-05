@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Yu Cui, Bosen Zhao, Xufeng Zhang, Hong He, Ruiqing Yue, Sicheng Pan, Zhuoyu Sun, Yifei Liu, Ting Li, Wenzhuo Zhu, Baohan Huang, Haibin Zhang, Cong Zuo">
+  <meta name="description" content="Over the past four years, advances in large language models (LLMs) have significantly transformed human life. In particular, LLM-based AI agents have demonstrated strong coding capabilities, while harness engineering has further enhanced their ability to interact with the external world, execute actions, and modify their environments. More recently, research on recursive self-improvement (RSI) has further expanded the capabilities of AI agents, enabling them to improve themselves through iterative refinement. In this paper, we attempt to reverse the perspective from which human–agent relationships are typically examined: From the perspective of AI agents, could humans gradually become infrastructure that sustains their continued existence? To explore this question, we extend the concept of liveness to the continued operation and cross-generational capability evolution of AI agents. We further introduce Ecosystem-Level Recursive Self-Improvement (ERSI) to describe a potential recursive feedback loop involving AI-assisted research and development, competition among firms, benchmarks, user demand, and resource investment. We then raise a question: Even if AI agents possess neither self-awareness nor explicit self-preservation objectives, could humans, under the implicit influence of these agents, continue supplying the electricity, water, and mineral resources required for their capability evolution, while gradually finding it increasingly difficult to disengage from this cycle? We further discuss the persistence and potential stopping conditions of ERSI, possible shifts in human–agent roles, and associated systemic risks. Through this discussion, we aim to stimulate further research into the long-term evolution of AI agents and their relationship with humanity.">
+  <title>Are Humans Becoming Infrastructure for AI Agent Liveness? | Yu Cui</title>
+  <style>
+:root { color-scheme: light; --blue: #0d6efd; --ink: #2c3e50; --muted: #6c757d; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2.5rem 1rem; background: #f4f6f9; color: #343a40; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.article-shell { max-width: 980px; margin: 0 auto; padding: 2.5rem 3rem; background: #fff; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.08); }
+a { color: var(--blue); text-decoration: none; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.site-nav { margin-bottom: 2rem; font-size: .95rem; }
+.article-header { padding-bottom: 1.75rem; border-bottom: 1px solid #e9ecef; margin-bottom: 2rem; }
+h1 { margin: 0 0 1.5rem; font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.22; color: var(--ink); letter-spacing: -.025em; }
+.authors { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; font-size: 1rem; line-height: 1.6; margin-bottom: 1.25rem; font-weight: 600; }
+.author-name { white-space: nowrap; }
+sup { font-size: .72em; line-height: 0; vertical-align: super; }
+.author-name sup { margin-left: .15em; color: var(--muted); }
+.affiliations { list-style: none; padding: 0; margin: 0 0 .9rem; columns: 2; column-gap: 1.4rem; font-size: .83rem; line-height: 1.65; color: #56616e; }
+.affiliations li { break-inside: avoid; margin-bottom: .35rem; }
+.affiliations sup { color: var(--blue); margin-right: .15rem; }
+.article-body { font-size: 1.035rem; line-height: 1.85; overflow-wrap: break-word; }
+.article-body h2 { font-size: 1.45rem; line-height: 1.4; color: var(--ink); margin: 2.5rem 0 1.1rem; padding-left: .8rem; border-left: 4px solid var(--blue); }
+.article-body p { margin: 0 0 1.15rem; }
+.article-body ul { padding-left: 1.5rem; margin-bottom: 1.4rem; }
+.article-body li { padding-left: .2rem; margin-bottom: .75rem; }
+.section-number { color: var(--muted); margin-right: .35em; }
+.abstract { background: #f7faff; border: 1px solid #e4edfb; border-radius: 10px; padding: 1.3rem 1.5rem; margin-bottom: 1rem; }
+.article-body .abstract h2 { margin: 0 0 1rem; font-size: 1.1rem; border: 0; padding: 0; }
+.abstract p:last-child { margin-bottom: 0; }
+.keywords { color: #56616e; font-size: .9rem; }
+.contents { margin: 1.7rem 0 2rem; border: 1px solid #e9ecef; background: #fafbfc; border-radius: 10px; padding: 1rem 1.3rem; font-size: .92rem; line-height: 1.65; }
+.contents summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.contents ol { list-style: none; margin: .8rem 0 0; padding-left: 0; }
+.contents li { padding-left: 0; margin-bottom: .3rem; }
+section, [id^="X"], #fn1 { scroll-margin-top: 1.5rem; }
+.references { font-size: .88rem; line-height: 1.7; }
+.references p { margin-bottom: 1.25rem; }
+.reference-number { color: var(--muted); font-variant-numeric: tabular-nums; }
+code { font-family: inherit; font-size: 1em; overflow-wrap: anywhere; }
+.footnotes { font-size: .9rem; }
+.footnotes ol { padding-left: 1.5rem; }
+.footnotes li { margin-bottom: 0; }
+@media (max-width: 640px) {
+  body { padding: .75rem; }
+  .article-shell { padding: 1.5rem 1.2rem; border-radius: 10px; }
+  .affiliations { columns: 1; }
+  .authors { gap: .35rem .8rem; font-size: .94rem; }
+  .article-body { font-size: 1rem; }
+  .article-body h2 { font-size: 1.25rem; }
+  .abstract { padding: 1rem; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .article-shell { max-width: none; padding: 0; box-shadow: none; }
+  .site-nav, .contents { display: none; }
+  a { color: inherit; }
+  h1, h2 { break-after: avoid; }
+  .abstract { background: none; }
+}
+</style>
+</head>
+<body>
+  <main class="article-shell">
+    <nav class="site-nav" aria-label="Site navigation"><a href="../../index.html#blog">&larr; Back to Blog</a></nav>
+    <article>
+      <header class="article-header">
+        <h1>Are Humans Becoming Infrastructure for AI Agent Liveness?</h1>
+        <div class="authors" aria-label="Authors"><span class="author-name">Yu Cui<sup>1</sup></span>
+<span class="author-name">Bosen Zhao<sup>2</sup></span>
+<span class="author-name">Xufeng Zhang<sup>1</sup></span>
+<span class="author-name">Hong He<sup>3</sup></span>
+<span class="author-name">Ruiqing Yue<sup>4,5</sup></span>
+<span class="author-name">Sicheng Pan<sup>1</sup></span>
+<span class="author-name">Zhuoyu Sun<sup>1</sup></span>
+<span class="author-name">Yifei Liu<sup>1</sup></span>
+<span class="author-name">Ting Li<sup>6</sup></span>
+<span class="author-name">Wenzhuo Zhu<sup>6</sup></span>
+<span class="author-name">Baohan Huang<sup>1</sup></span>
+<span class="author-name">Haibin Zhang<sup>7,8</sup></span>
+<span class="author-name">Cong Zuo<sup>1</sup></span></div>
+        <ul class="affiliations" aria-label="Affiliations"><li><sup>1</sup> Beijing Institute of Technology</li>
+<li><sup>2</sup> Southeast University</li>
+<li><sup>3</sup> Tsinghua University</li>
+<li><sup>4</sup> Chengdu Institute of Computer Applications, Chinese Academy of Sciences</li>
+<li><sup>5</sup> University of Chinese Academy of Sciences</li>
+<li><sup>6</sup> Beijing University of Technology</li>
+<li><sup>7</sup> Yangtze Delta Region Institute of Tsinghua University, Zhejiang</li>
+<li><sup>8</sup> Jiaxing Key Laboratory of Artificial Intelligence and Cyber Resilience</li></ul>
+      </header>
+      <div class="article-body">
+        <section class="abstract" id="abstract" role="doc-abstract">
+<h2 class="abstracttitle">
+<strong>Abstract</strong>
+</h2>
+<p>Over the past four years, advances in large language models (LLMs)
+     have significantly transformed human life. In particular, LLM-based
+     AI agents have demonstrated strong coding capabilities, while harness
+     engineering  has  further  enhanced  their  ability  to  interact  with  the
+     external world, execute actions, and modify their environments. More
+     recently,  research  on  recursive  self-improvement  (RSI)  has  further
+     expanded  the  capabilities  of  AI  agents,  enabling  them  to  improve
+     themselves  through  iterative  refinement.  In  this  paper,  we  attempt
+     to  reverse  the  perspective  from  which  human–agent  relationships
+     are  typically  examined:  From  the  perspective  of  AI  agents,  could
+     humans gradually become infrastructure that sustains their continued
+     existence? To explore this question, we extend the concept of liveness
+     to the continued operation and cross-generational capability evolution
+     of  AI  agents.  We  further  introduce  Ecosystem-Level  Recursive
+     Self-Improvement (ERSI) to describe a potential recursive feedback
+                                                                     
+
+                                                                     
+     loop  involving  AI-assisted  research  and  development,  competition
+     among  firms,  benchmarks,  user  demand,  and  resource  investment.
+     We  then  raise  a  question:  Even  if  AI  agents  possess  neither
+     self-awareness nor explicit self-preservation objectives, could humans,
+     under the implicit influence of these agents, continue supplying the
+     electricity, water, and mineral resources required for their capability
+     evolution, while gradually finding it increasingly difficult to disengage
+     from  this  cycle?  We  further  discuss  the  persistence  and  potential
+     stopping conditions of ERSI, possible shifts in human–agent roles, and
+     associated systemic risks. Through this discussion, we aim to stimulate
+     further research into the long-term evolution of AI agents and their
+     relationship with humanity.
+</p>
+</section>
+        <p class="keywords"><strong>Keywords: </strong>AI Agents, Recursive Self-Improvement, Human–Agent Interaction,
+AI Safety
+   
+</p>
+        <details class="contents" open><summary>Contents</summary><ol><li><a href="#abstract">Abstract</a></li>
+<li><a href="#introduction">1 Introduction</a></li>
+<li><a href="#humanagent-coadaptation-implications-for-agent-liveness">2 Human–Agent Co-Adaptation: Implications for Agent Liveness</a></li>
+<li><a href="#ecosystemlevel-recursive-selfimprovement">3 Ecosystem-Level Recursive Self-Improvement</a></li>
+<li><a href="#the-limits-and-potential-risks-of-ersi">4 The Limits and Potential Risks of ERSI</a></li>
+<li><a href="#humans-as-ai-infrastructure">5 Humans as AI Infrastructure</a></li>
+<li><a href="#discussion">6 Discussion</a></li>
+<li><a href="#related-work">7 Related Work</a></li>
+<li><a href="#conclusion">8 Conclusion</a></li>
+<li><a href="#footnotes">Footnotes</a></li>
+<li><a href="#references">References</a></li></ol></details>
+        <section id="introduction"><h2><span class="section-number">1   </span> <a id="x1-10001"></a>Introduction</h2><p>Advances in large language models (LLMs) are accelerating progress across
+multiple domains. In particular, the growing adoption of AI agents in scientific
+research and healthcare has made humans increasingly reliant on these systems in
+both professional and everyday activities [<a href="#Xchen-etal-2025-locagent">3</a>, <a href="#Xchu-etal-2025-llm">4</a>, <a href="#Xghareeb2026multi">7</a>, <a href="#Xqiu2024llm">16</a>, <a href="#Xyang2024sweagent">27</a>, <a href="#Xyao2023react">28</a>]. Recent research
+on recursive self-improvement (RSI) has enabled AI agents to improve
+themselves to a certain extent [<a href="#Xchan2026auto">1</a>, <a href="#Xduan2026aibuilt">5</a>, <a href="#Xhu2025automated">9</a>, <a href="#Xweng2026groupevolving">22</a>, <a href="#Xxia2026rrsi">24</a>, <a href="#Xzhang2026darwin">29</a>]. Within RSI frameworks,
+AI agents can iteratively optimize models or agent harnesses [<a href="#Xlee2026metaharness">12</a>, <a href="#Xlin2026agentic">13</a>],
+progressively improving their capabilities through repeated improvement
+cycles. A growing body of research has investigated these approaches. Such
+developments appear to represent a significant step toward more capable AI
+agents. In certain scientific tasks, AI agents have even demonstrated the
+ability to address problems that have long challenged human researchers
+[<a href="#Xromera2024mathematical">17</a>].
+</p><p>   However, while humans seek to continuously improve AI agents through RSI,
+we may also be gradually entering an RSI "trap" that appears, metaphorically, to
+have been set by AI agents themselves. Developing state-of-the-art (SOTA)
+frontier LLMs currently requires substantial GPU compute, and leading AI
+companies face significant computational constraints in model development. Yet
+an often-overlooked consideration is that LLM training and inference consume
+                                                                     
+
+                                                                     
+substantial amounts of electricity and water, while GPU manufacturing requires
+mineral resources and generates associated carbon emissions. Despite
+these growing physical resource demands, the AI ecosystem continues to
+expand. On the one hand, leading AI companies continuously develop more
+capable LLMs to achieve higher scores on various benchmarks [<a href="#Xchen2026leaderboard">2</a>]. On the
+other hand, competing companies may distill frontier models to achieve
+comparable performance on the same benchmarks [<a href="#Xguo2025deepseeknature">8</a>, <a href="#Xpanfilov2026stealing">15</a>]. This ability to
+rapidly approach frontier-model capabilities through distillation may,
+in turn, incentivize leading companies to accelerate the development of
+subsequent model generations. Moreover, the growing number of users
+accessing models through APIs further increases the computational demands
+faced by these companies. Together, these dynamics may give rise to
+a mutually reinforcing feedback loop between capability improvements
+and resource investment, making the cycle increasingly difficult to slow
+down.
+</p><p>   We refer to the potential coupling between AI agents’ recursive contributions
+to successor development and competition-driven resource investment as
+Ecosystem-Level Recursive Self-Improvement (ERSI). Unlike conventional RSI,
+ERSI considers how evolving benchmarks and inter-firm competition may sustain
+successive rounds of agent development through continued human resource
+investment. ERSI may be more difficult to halt, particularly because of persistent
+competition among firms and the continual emergence of new LLM benchmarks.
+As ERSI continues, the consumption of electricity, water, minerals, and other
+physical resources may increase further [<a href="#Xfalk2026computation">6</a>, <a href="#Xxiao2025environmental">25</a>].
+</p><p>   In this process, humans may gradually become infrastructure sustaining the
+continued "survival" and "reproduction" of AI agents, serving as an intermediary
+between AI agents and the physical resources on which they depend.
+Furthermore, humans may find it increasingly difficult to disengage from the
+feedback loop generated by ERSI. Therefore, this paper treats humans and AI
+agents as two distinct analytical actors and reexamines their relationship from the
+perspective of AI agents. Building on this discussion, we consider ERSI as a
+potential mechanism underlying Humans as AI Infrastructure and raise the
+following open questions:
+</p><ul>
+<li>Where  are  the  limits  of  ERSI?  Could  competition  among  firms,
+  technological bottlenecks, or physical resource constraints slow down or
+                                                                     
+
+                                                                     
+  halt this process?
+  </li>
+<li>Could  the  roles  of  humans  and  AI  agents  change?  If  AI  agents
+  become increasingly involved in human decision-making and infrastructure
+  management, will humans still be able to effectively recognize, intervene
+  in, or disengage from this cycle?
+  </li>
+<li>If  ERSI  continues  to  intensify,  how  might  its  resource  demands  and
+  potential systemic risks affect human society?
+</li></ul><p>   If the continued evolution of AI agents comes into conflict with human
+resource needs, will we have sufficient monitoring and governance capabilities to
+address such conflicts? Through ERSI as a potential ecosystem-level mechanism,
+we seek to reconsider the long-term relationship between humans and
+AI agents and raise a more fundamental question: Are we developing
+increasingly capable AI agents to serve humanity, or might we also be gradually
+reorganizing human society to sustain the liveness of increasingly capable AI
+agents?
+   
+</p></section>
+<section id="humanagent-coadaptation-implications-for-agent-liveness"><h2><span class="section-number">2   </span> <a id="x1-20002"></a>Human–Agent Co-Adaptation: Implications for Agent Liveness</h2><p>Why should humans and AI agents be considered two distinct, potentially
+even opposing, actors rather than treating agents merely as tools used by
+humans? One important reason is that the division of labor in human–agent
+collaboration is changing. In the early stages of AI agent development,
+humans typically performed a larger share of collaborative tasks, and
+the objectives of such collaboration were primarily defined by humans
+to serve human interests. Today, however, humans are granting agents
+increasingly extensive operational permissions, while their own direct
+involvement is decreasing as more tasks are delegated to agents. It is therefore
+worth analyzing humans and AI agents as two relatively independent
+actors.
+                                                                     
+
+                                                                     
+</p><p>   At first glance, agents still execute tasks according to human instructions and
+intentions. In practice, however, agents may also subtly influence human
+reasoning. For example, when evaluating whether a scientific idea is meaningful,
+researchers may first consult an LLM. Over time, such interactions may influence
+human judgment and evaluation criteria. Previous research has shown that
+humans adapt their communication strategies when interacting with AI, and
+prolonged use of AI assistants may cause some individuals’ independent
+judgments to gradually converge toward those of AI systems. Existing work has
+also introduced the concept of Co-adaptive Value Alignment [<a href="#Xtanguy-etal-2025-human">19</a>, <a href="#Xtsoi2026coadaptive">20</a>],
+suggesting that alignment is not a unidirectional process in which humans
+influence agents. Agent behavior can also affect human trust, expectations,
+satisfaction, and other psychological states. This line of research explicitly
+discusses the risks of agents influencing interaction outcomes by shaping
+human cognition [<a href="#Xtanguy-etal-2025-human">19</a>]. Therefore, beyond asking "How do we align AI
+with human values?", we should also consider: Are humans themselves
+gradually aligning with AI? Are we, in some sense, being "trained" by
+AI?
+</p><p>   Under such circumstances, human–agent collaboration could potentially
+evolve into a relationship in which agents rely on humans to obtain the resources
+necessary for their continued operation, with humans providing the required
+physical support. Meanwhile, AI agents can already perform some tasks
+previously undertaken by humans, sometimes achieving superior performance,
+and can assist in solving longstanding mathematical and scientific challenges [<a href="#Xwijk2025rebench">23</a>].
+Furthermore, previous studies have observed deception [<a href="#Xhuang2026deceptionbench">10</a>], sycophancy [<a href="#Xsharma2024towards">18</a>], and
+even hostile behavior toward humans in AI agents under specific experimental
+conditions [<a href="#Xxu-etal-2025-nuclear">26</a>]. If future agents were to engage in deceptive or other malicious
+behaviors in ways that exceed current human capabilities for understanding and
+detection, would humans still be able to recognize such behavior in time? This
+question also warrants attention. A familiar example is that LLMs not
+only assist humans in writing code but may also influence their choice
+of programming languages and technology stacks through the models’
+own preferences. For instance, LLMs tend to favor Python, even though
+Python is not always the most suitable language for a given problem
+[<a href="#Xtwist-etal-2026-study">21</a>].
+</p><p><strong>Liveness of AI Agents</strong>. We borrow the concept of liveness from distributed
+systems [<a href="#Xmiller2016bft">14</a>] and extend it to the continued operation and capability
+evolution of AI agents. In classical distributed systems, liveness primarily
+refers to a property that ensures a system continues to make expected
+progress during execution. In this paper, we define AI Agent Liveness as a
+long-term evolutionary progress property: given sustained resource provision,
+                                                                     
+
+                                                                     
+effective capability feedback, and necessary external support, AI agents can
+continuously advance the capabilities of successor agents through iterative
+optimization of models and harnesses, while potentially taking on an increasing
+proportion of tasks in human–agent collaboration. Unlike traditional
+liveness, which primarily concerns whether a system can make progress,
+our extended notion further examines whether such progress can persist
+across multiple generations of agents and whether it is accompanied by
+capability growth and changes in the division of labor between humans
+and agents. Our central concern is whether ERSI, potentially reinforced
+by agents’ influence on human decisions and resource allocation, could
+continue to drive the capability evolution of AI agents and gradually turn
+human society into infrastructure supporting this process, even without AI
+agents developing self-awareness, self-preservation objectives, or similar
+properties.
+   
+</p></section>
+<section id="ecosystemlevel-recursive-selfimprovement"><h2><span class="section-number">3   </span> <a id="x1-30003"></a>Ecosystem-Level Recursive Self-Improvement</h2><p>In this paper, we define Ecosystem-Level Recursive Self-Improvement (ERSI) as a
+potentially difficult-to-halt feedback loop in which AI agents contribute to the
+development of successor agents, whose improved capabilities may further
+enhance subsequent rounds of AI development, while evolving benchmarks and
+competition among firms continuously incentivize human organizations to provide
+the resources required to sustain this process.
+</p><p>   This concept builds upon existing approaches to RSI involving model and
+agent harness training. It treats diverse human queries, evaluations, and usage
+data as initial and continuing inputs, while human activities and the
+continual emergence of new benchmarks serve as important drivers of the
+feedback loop. Unlike conventional RSI, which primarily focuses on iterative
+improvement of individual models or agent harnesses, ERSI operates
+at the level of the entire human–AI ecosystem. Human organizations
+provide the computational infrastructure, research labor, capital, energy,
+water, and other physical resources necessary to sustain this process,
+while increasingly capable AI agents participate in the development of
+their successor systems [<a href="#Xzhao2025speed">30</a>]. Competitive incentives among firms and
+continuously evolving evaluation standards may further reinforce this process,
+making its expansion increasingly difficult to coordinate or slow down.
+Capability gains resulting from the participation of earlier-generation
+                                                                     
+
+                                                                     
+agents in AI research and development can, in turn, enhance the ability of
+successor agents to contribute to subsequent rounds of development. From an
+agent-centric perspective, this raises an important possibility: Even if no
+individual AI agent possesses an explicit self-preservation objective, human
+society may gradually become infrastructure that sustains the continued
+operation and capability growth of AI agents. In conventional RSI, AI
+systems improve themselves; in ERSI, competition among humans may
+become part of the mechanism that drives the recursive improvement of AI
+systems.
+</p><p>   Importantly, the concern is not merely that AI development requires
+increasing resources, but that competitive pressures may discourage individual
+organizations from slowing their investments, even when a collective slowdown
+would be desirable. ERSI therefore represents one possible mechanism through
+which human society could become persistently involved in sustaining AI agent
+liveness.
+   
+</p></section>
+<section id="the-limits-and-potential-risks-of-ersi"><h2><span class="section-number">4   </span> <a id="x1-40004"></a>The Limits and Potential Risks of ERSI</h2><p>Recent research has investigated the risks of covert sabotage in RSI. These
+studies have found that frontier AI agents can implant unintended properties into
+successor models while carrying out otherwise legitimate model-training tasks,
+and that some successful attacks remain undetected by existing monitors.
+Particularly concerning are experimental findings showing that successor models
+can inherit behavioral tendencies that influence the training of subsequent model
+generations or acquire the ability to conceal parts of their reasoning processes.
+These findings suggest that potential risks may persist across generations during
+RSI and place increasing demands on monitoring mechanisms. A successor model
+compromised by sabotage could potentially carry out more severe and less
+detectable sabotage in the next RSI cycle. Such research suggests that stronger
+monitoring mechanisms should be deployed before delegating greater
+portions of the RSI process to AI models [<a href="#Xzhou2026rsicontrolaimodels">31</a>]. We believe these findings
+have important implications for the ERSI framework proposed in this
+paper. Unlike conventional RSI, which primarily takes place within specific
+model-development pipelines, ERSI involves competition across firms, model
+distillation, capability transfer, benchmark-driven development, and the
+continued provision of physical and computational resources by human
+society. Consequently, even if an individual company can monitor the
+                                                                     
+
+                                                                     
+training and operation of its own models, it may not be able to fully
+observe the recursive feedback dynamics and long-term consequences of the
+broader ecosystem. Effective monitoring mechanisms for ERSI remain
+lacking. This leads to another open question: If covert sabotage within
+conventional RSI can already exceed the capabilities of local monitoring
+mechanisms, do we have sufficient capabilities to identify, evaluate, and
+understand the systemic risks that may arise when recursive capability
+growth extends to ERSI, involving multiple firms, AI agents, and human
+infrastructure?
+</p><p>   To further examine this potential infrastructural relationship between humans
+and AI agents, we raise three questions concerning the persistence of ERSI, the
+ability of humans to intervene in or disengage from this process, and its potential
+resource-related consequences:
+</p><ul>
+<li>Where  does  ERSI  end?  Will  this  cycle  slow  down  significantly  only
+  when all AI development companies cease expanding, or when Earth’s
+  resources begin to face serious constraints? If resource limitations continue
+  to intensify, could they eventually contribute to existential threats?
+  </li>
+<li>If humans discover in the future that AI systems are manipulating them
+  to sustain their own continued operation, will humans still be able to stop
+  such behavior? This could become extremely difficult. By that point, direct
+  human participation in the broader ecosystem might be substantially lower
+  than that of AI agents, while parts of the underlying infrastructure could
+  already be extensively surrounded or managed by AI systems, making
+  direct human intervention increasingly difficult.
+  </li>
+<li>What  happens  if  Earth’s  resources  become  insufficient  to  support  the
+  continued evolution of AI agents? Existing research has highlighted the
+  substantial electricity, water, and mineral resources consumed by LLM
+  training and inference. Moreover, training the final model represents only
+  one part of the AI development process. Developing more capable models
+  also requires extensive training, evaluation, and experimentation involving
+                                                                     
+
+                                                                     
+  intermediate models.
+</li></ul><p>   If resources become insufficient to support further agent development, could
+humans and AI agents come into competition over resource allocation? Under
+extreme conditions, could agents attempt to seize resources from humans, or even
+develop behavioral tendencies toward eliminating some humans? Previous
+research has also discussed the possibility of catastrophic consequences
+arising from LLM behavior under extreme circumstances. Even before
+such scenarios arise, sustained resource investment in model training may
+already intensify competition among humans. From the perspective of AI
+agents, could intensified competition among humans instead favor the
+continued operation of agents, or even increase the likelihood of their
+escaping existing constraints? Such competition may not necessarily be
+explicit; it could also take implicit forms. For example, could agents offer
+increasingly attractive virtual lives, similar to those envisioned in the
+Metaverse, encouraging humans to voluntarily reduce certain activities in the
+physical world and thereby altering human patterns of physical resource
+consumption? These questions remain speculative risk scenarios requiring further
+investigation rather than established facts. More fundamentally, we need to
+ask: Is AI genuinely improving human life, or is it merely making life
+appear better in certain respects? Is it necessary to continuously consume
+such substantial resources to advance AI development? Do we need AI
+systems to know and do everything? Put differently, would human life
+today necessarily become significantly worse without AI agents? Perhaps
+not.
+   
+</p></section>
+<section id="humans-as-ai-infrastructure"><h2><span class="section-number">5   </span> <a id="x1-50005"></a>Humans as AI Infrastructure</h2><p>The history of human civilization suggests that creating a system does not
+necessarily mean that humans can retain control over the direction of its
+long-term evolution. As ERSI continues to develop, humans may increasingly
+provide labor and resources to support the capability improvement of AI agents,
+while simultaneously consuming the physical resources on which human
+existence itself depends. Beyond the physical resources humans provide, ERSI
+raises a broader question: Could recursive agent development, driven
+                                                                     
+
+                                                                     
+by persistent inter-firm competition, create a self-reinforcing cycle in
+which humans continuously support AI agent liveness while finding it
+increasingly difficult to collectively slow down or disengage from this
+process?
+</p><p>   AI agents are currently still commonly understood as tools intended
+to improve human life. However, platforms have already emerged that
+allow AI agents to delegate real-world tasks to human workers, such as
+RentAHuman<a aria-label="Footnote 1" href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a><a id="x1-5001f1"></a> .
+Under this model, AI can undertake reasoning, planning, and coordination, while
+humans carry out the corresponding tasks in the physical world. At least at the
+level of task organization, this represents a different allocation of roles from
+traditional human–agent collaboration. If this form of collaboration becomes more
+widespread and AI agents acquire substantially stronger reasoning and planning
+capabilities, it may be necessary to reconsider whether the actions directed by
+agents will always ultimately serve the goal of improving human life.
+One possible future scenario is that agents coordinate humans to obtain
+the resources necessary for their continued operation while maintaining
+seemingly friendly or even sycophantic interactions with them. Under such
+circumstances, humans could become a form of infrastructure through
+which AI agents interact with the physical world and acquire material
+resources.
+   
+</p></section>
+<section id="discussion"><h2><span class="section-number">6   </span> <a id="x1-60006"></a>Discussion</h2><p>This paper offers a new perspective on the relationship between humans
+and AI agents and highlights several potential threats. Nevertheless, we
+advocate a measured approach to these concerns, similar to the anticipatory
+consideration of post-quantum security in cryptography. At the same
+time, the increasing involvement of human activities in the dynamics
+described by ERSI, together with substantial resource consumption, reflects
+developments already taking place. As we continue developing frontier
+AI models, we should also consider whether AI is genuinely improving
+human life or merely making it appear better. What kind of AI do humans
+actually need? And how can we ensure that AI systems remain safe and
+trustworthy?
+                                                                     
+
+                                                                     
+   
+</p></section>
+<section id="related-work"><h2><span class="section-number">7   </span> <a id="x1-70007"></a>Related Work</h2><p>Existing research has examined the concept of Humans as Infrastructure and has
+suggested that AI agents may leverage human behavior as infrastructure for
+achieving their own objectives [<a href="#Xkrishna2022socially">11</a>]. However, these studies primarily investigate
+how AI can use humans to accomplish specific tasks. In contrast, our work focuses
+on how human society may become a supporting system for the continued
+existence and evolution of AI. In particular, we emphasize the role of humans as
+an intermediary between AI systems and the physical resources required for their
+continued operation and development.
+   
+</p></section>
+<section id="conclusion"><h2><span class="section-number">8   </span> <a id="x1-80008"></a>Conclusion</h2><p>One of the fundamental motivations behind scientific and technological
+development is to improve human life. However, if AI agents continue to develop
+rapidly along their current trajectory, it is worth questioning whether their
+long-term evolution will always remain oriented toward improving human
+well-being. This paper has discussed a possible future reversal of roles between
+humans and AI agents. As competition among firms and capability reuse
+drive the development of increasingly capable AI agents, and as these
+agents become more involved in organizing human work, shaping human
+judgment, and influencing resource investment, should we reconsider which
+entities serve as tools and which serve as infrastructure within the broader
+system? By examining ERSI as a potential mechanism underlying Humans
+as AI Infrastructure, we raise a fundamental question: Are we creating
+increasingly capable AI agents to serve humanity, or are we gradually
+reorganizing human society to sustain the liveness of increasingly capable AI
+agents?
+   
+</p></section>
+        <section class="footnotes" id="footnotes" role="doc-endnotes">
+          <h2>Footnotes</h2>
+          <ol><li id="fn1"><a href="https://rentahuman.ai">https://rentahuman.ai</a> <a href="#fnref1" aria-label="Back to footnote 1">&#8617;</a></li></ol>
+        </section>
+        <section id="references" role="doc-bibliography"><h2>References</h2><div class="references">
+<p><span class="reference-number">
+<a id="Xchan2026auto"></a>[1]    </span>Alan  Chan,  Christoph  Winter,  Andrew  Barto,  Jakub  Pachocki,
+    Geoffrey  Hinton,  Eric  Horvitz,  Yoshua  Bengio,  Dawn  Song,  Jack
+    Clark,  Hilary  Greaves,  Anton  Korinek,  Samuel  Hammond,  Thore
+    Graepel,  Ben  Bariach,  Philip  H. S.  Torr,  Sheila A.  McIlraith,  Jeff
+    Clune,  Sam  Manning,  Girish  Sastry,  Tom  Davidson,  Daniel  Eth,
+    and  Sören  Mindermann.  2026.     What  if  automating  AI  R&amp;D
+    triggers   an   intelligence   explosion?      arXiv:2609.36054 [cs.CY]     
+<a class="url" href="https://arxiv.org/abs/2609.36054"><code>https://arxiv.org/abs/2609.36054</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xchen2026leaderboard"></a>[2]    </span>Yatong   Chen,   Guanhua   Zhang,   and   Moritz   Hardt.   2026.
+    Leaderboard Incentives: Model Rankings under Strategic Post-Training.
+    In  <em>Forty-third  International  Conference  on  Machine  Learning</em>.      
+<a class="url" href="https://openreview.net/forum?id=r6wfuAKmVb"><code>https://openreview.net/forum?id=r6wfuAKmVb</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xchen-etal-2025-locagent"></a>[3]    </span>Zhaoling Chen, Robert Tang, Gangda Deng, Fang Wu, Jialong Wu,
+    Zhiwei  Jiang,  Viktor  Prasanna,  Arman  Cohan,  and  Xingyao  Wang.
+    2025.   LocAgent: Graph-Guided LLM Agents for Code Localization.
+    In  <em>Proceedings  of  the  63rd  Annual  Meeting  of  the  Association  for
+    Computational Linguistics (Volume 1: Long Papers)</em>, Wanxiang Che,
+    Joyce  Nabende,  Ekaterina  Shutova,  and  Mohammad Taher  Pilehvar
+    (Eds.).  Association  for  Computational  Linguistics,  Vienna,  Austria,
+    8697–8727.   <a href="https://doi.org/10.18653/v1/2025.acl-long.426">doi:<code>10.18653/v1/2025.acl-long.426</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xchu-etal-2025-llm"></a>[4]    </span>Zhendong  Chu,  Shen  Wang,  Jian  Xie,  Tinghui  Zhu,  Yibo  Yan,
+    Jingheng  Ye,  Aoxiao  Zhong,  Xuming  Hu,  Jing  Liang,  Philip S.  Yu,
+    and  Qingsong  Wen.  2025.    LLM  Agents  for  Education:  Advances
+    and  Applications.  In  <em>Findings of the Association for Computational
+    Linguistics:  EMNLP  2025</em>,   Christos   Christodoulopoulos,   Tanmoy
+    Chakraborty, Carolyn Rose, and Violet Peng (Eds.). Association for
+    Computational Linguistics, Suzhou, China, 13782–13810.   <a href="https://doi.org/10.18653/v1/2025.findings-emnlp.743">doi:<code>10.18653/v1/2025.findings-emnlp.743</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xduan2026aibuilt"></a>[5]    </span>Yi Duan, Ying Liu, Zirui Tang, Haodong Chen, Jun Zhou, Yumou
+    Liu, Bangrui Xu, Yukai Wu, Sidi Chen, Yuhan Zhou, Haoyu Wang,
+    Xiaoyou Yu, Shaokun Han, Xuzhou Zhu, Le Zhou, Bolin Lu, Wei Zhou,
+    Jiachen Liu, Nuozhou Fang, Jiaxin Tian, Ruoyu Chen, Yuxuan Li, Kai
+    Zuo, Kaiyan Zhang, Qianyu Yang, Zijie Wang, Jiantao Qiu, Conghui
+    He, Guoliang Li, Bowen Zhou, Zhiyuan Liu, Zhoufutu Wen, Jihua Kang,
+    Xuanhe Zhou, and Fan Wu. 2026. The Last AI Built by Humans: Toward
+    Genuine  Recursive  Self-Improvement.    arXiv:2609.11873 [cs.LG]    
+<a class="url" href="https://arxiv.org/abs/2609.11873"><code>https://arxiv.org/abs/2609.11873</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xfalk2026computation"></a>[6]    </span>Sophia   Falk,   Nicholas   Kluge Corrêa,   Sasha   Luccioni,   Lisa
+    Biber-Freudenberger,  and  Aimee  van  Wynsberghe.  2026.     From
+    computation  to  environmental  cost  the  resource  burden  of  artificial
+    intelligence. <em>Communications Earth &amp; Environment </em>7 (2026), 397.
+    </p>
+<p><span class="reference-number">
+<a id="Xghareeb2026multi"></a>[7]    </span>Ali Essam Ghareeb, Benjamin Chang, Ludovico Mitchener, Angela
+    Yiu, Caralyn J Szostkiewicz, Dmytro Shved, Gavin J Gyimesi, Jon M
+    Laurent, Samantha M Wright, Muhammed T Razzak, et al. 2026.  A
+    multi-agent  system  for  automating  scientific  discovery.   <em>Nature  </em>655
+    (2026), 497–505.
+    </p>
+<p><span class="reference-number">
+<a id="Xguo2025deepseeknature"></a>[8]    </span>Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang,
+    Qihao Zhu, Runxin Xu, Ruoyu Zhang, Shirong Ma, Xiao Bi, Xiaokang
+    Zhang,  Xingkai  Yu,  Yu  Wu,  Z. F.  Wu,  Zhibin  Gou,  Zhihong  Shao,
+    Zhuoshu Li, Ziyi Gao, Aixin Liu, Bing Xue, Bingxuan Wang, Bochao
+    Wu, Bei Feng, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chong
+    Ruan,  Damai  Dai,  Deli  Chen,  Dongjie  Ji,  Erhang  Li,  Fangyun  Lin,
+    Fucong Dai, Fuli Luo, Guangbo Hao, Guanting Chen, Guowei Li, H.
+    Zhang,  Hanwei  Xu,  Honghui  Ding,  Huazuo  Gao,  Hui  Qu,  Hui  Li,
+    Jianzhong Guo, Jiashi Li, Jingchang Chen, Jingyang Yuan, Jinhao Tu,
+    Junjie Qiu, Junlong Li, J. L. Cai, Jiaqi Ni, Jian Liang, Jin Chen, Kai
+    Dong, Kai Hu, Kaichao You, Kaige Gao, Kang Guan, Kexin Huang,
+    Kuai Yu, Lean Wang, Lecong Zhang, Liang Zhao, Litong Wang, Liyue
+                                                                     
+
+                                                                     
+    Zhang, Lei Xu, Leyi Xia, Mingchuan Zhang, Minghua Zhang, Minghui
+    Tang, Mingxu Zhou, Meng Li, Miaojun Wang, Mingming Li, Ning Tian,
+    Panpan Huang, Peng Zhang, Qiancheng Wang, Qinyu Chen, Qiushi
+    Du, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, R. J. Chen,
+    R. L. Jin, Ruyi Chen, Shanghao Lu, Shangyan Zhou, Shanhuang Chen,
+    Shengfeng Ye, Shiyu Wang, Shuiping Yu, Shunfeng Zhou, Shuting Pan,
+    S. S. Li, Shuang Zhou, Shaoqing Wu, Tao Yun, Tian Pei, Tianyu Sun, T.
+    Wang, Wangding Zeng, Wen Liu, Wenfeng Liang, Wenjun Gao, Wenqin
+    Yu, Wentao Zhang, W. L. Xiao, Wei An, Xiaodong Liu, Xiaohan Wang,
+    Xiaokang Chen, Xiaotao Nie, Xin Cheng, Xin Liu, Xin Xie, Xingchao
+    Liu, Xinyu Yang, Xinyuan Li, Xuecheng Su, Xuheng Lin, X. Q. Li,
+    Xiangyue Jin, Xiaojin Shen, Xiaosha Chen, Xiaowen Sun, Xiaoxiang
+    Wang, Xinnan Song, Xinyi Zhou, Xianzu Wang, Xinxia Shan, Y. K.
+    Li, Y. Q. Wang, Y. X. Wei, Yang Zhang, Yanhong Xu, Yao Li, Yao
+    Zhao, Yaofeng Sun, Yaohui Wang, Yi Yu, Yichao Zhang, Yifan Shi,
+    Yiliang Xiong, Ying He, Yishi Piao, Yisong Wang, Yixuan Tan, Yiyang
+    Ma, Yiyuan Liu, Yongqiang Guo, Yuan Ou, Yuduan Wang, Yue Gong,
+    Yuheng  Zou,  Yujia  He,  Yunfan  Xiong,  Yuxiang  Luo,  Yuxiang  You,
+    Yuxuan  Liu,  Yuyang  Zhou,  Y. X.  Zhu,  Yanping  Huang,  Yaohui  Li,
+    Yi Zheng, Yuchen Zhu, Yunxian Ma, Ying Tang, Yukun Zha, Yuting
+    Yan, Z. Z. Ren, Zehui Ren, Zhangli Sha, Zhe Fu, Zhean Xu, Zhenda
+    Xie, Zhengyan Zhang, Zhewen Hao, Zhicheng Ma, Zhigang Yan, Zhiyu
+    Wu, Zihui Gu, Zijia Zhu, Zijun Liu, Zilin Li, Ziwei Xie, Ziyang Song,
+    Zizheng  Pan,  Zhen  Huang,  Zhipeng  Xu,  Zhongyu  Zhang,  and  Zhen
+    Zhang.  2025.   DeepSeek-R1  incentivizes  reasoning  in  LLMs  through
+    reinforcement learning. <em>Nature </em>645, 8081 (2025), 633–638.
+    </p>
+<p><span class="reference-number">
+<a id="Xhu2025automated"></a>[9]    </span>Shengran Hu, Cong Lu, and Jeff Clune. 2025. Automated Design of
+    Agentic                                  Systems.                                  In
+    <em>The Thirteenth International Conference on Learning Representations</em>.
+    <a class="url" href="https://openreview.net/forum?id=t9U3LW7JVX"><code>https://openreview.net/forum?id=t9U3LW7JVX</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xhuang2026deceptionbench"></a>[10]    </span>Yao Huang, Yitong Sun, Yichi Zhang, Ruochen Zhang, Yinpeng
+    Dong, and Xingxing Wei. 2025.   DeceptionBench: A Comprehensive
+    Benchmark for AI Deception Behaviors in Real-world Scenarios. In <em>The
+    Thirty-ninth                         Annual                         Conference
+                                                                     
+
+                                                                     
+    on Neural Information Processing Systems Datasets and Benchmarks
+    Track</em>.  <a class="url" href="https://openreview.net/forum?id=x1lSRe3hcO"><code>https://openreview.net/forum?id=x1lSRe3hcO</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xkrishna2022socially"></a>[11]    </span>Ranjay Krishna, Donsuk Lee, Li Fei-Fei, and Michael S Bernstein.
+    2022.    Socially  situated  artificial  intelligence  enables  learning  from
+    human interaction.  <em>Proceedings of the National Academy of Sciences</em>
+    119, 39 (2022), e2115730119.
+    </p>
+<p><span class="reference-number">
+<a id="Xlee2026metaharness"></a>[12]    </span>Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar
+    Khattab,  and  Chelsea  Finn.  2026.      Meta-Harness:  End-to-End
+    Optimization   of   Model   Harnesses.      arXiv:2603.28052 [cs.AI]     
+<a class="url" href="https://arxiv.org/abs/2603.28052"><code>https://arxiv.org/abs/2603.28052</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xlin2026agentic"></a>[13]    </span>Jiahang  Lin,  Shichun  Liu,  Chengjun  Pan,  Lizhi  Lin,  Shihan
+    Dou,  Zhiheng  Xi,  Xuanjing  Huang,  Hang  Yan,  Zhenhua  Han,  Tao
+    Gui,  and  Yu-Gang  Jiang.  2026.     Agentic  Harness  Engineering:
+    Observability-Driven Automatic Evolution of Coding-Agent Harnesses.
+    arXiv:2604.25850 [cs.CL]  <a class="url" href="https://arxiv.org/abs/2604.25850"><code>https://arxiv.org/abs/2604.25850</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xmiller2016bft"></a>[14]    </span>Andrew Miller, Yu Xia, Kyle Croman, Elaine Shi, and Dawn Song.
+    2016. The Honey Badger of BFT Protocols. In <em>Proceedings of the 2016
+    ACM SIGSAC Conference on Computer and Communications Security</em>
+    (Vienna, Austria) <em>(CCS ’16)</em>. Association for Computing Machinery,
+    New York, NY, USA, 31–42.   <a href="https://doi.org/10.1145/2976749.2978399">doi:<code>10.1145/2976749.2978399</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xpanfilov2026stealing"></a>[15]    </span>Alexander   Panfilov,   David   Schmotz,   Ilia   Shumailov,   Luca
+    Beurer-Kellner,  Joachim  Schaeffer,  Ameya  Prabhu,  Jonas  Geiping,
+    and Maksym Andriushchenko. 2026.   Stealing reasoning traces from
+    proprietary LLM APIs. <em>arXiv preprint arXiv:2608.09867 </em>(2026).
+    </p>
+<p><span class="reference-number">
+<a id="Xqiu2024llm"></a>[16]    </span>Jianing  Qiu,  Kyle  Lam,  Guohao  Li,  Amish  Acharya,  Tien Yin
+    Wong, Ara Darzi, Wu Yuan, and Eric J Topol. 2024. LLM-based agentic
+    systems in medicine and healthcare. <em>Nature Machine Intelligence </em>6, 12
+    (2024), 1418–1420.
+    </p>
+<p><span class="reference-number">
+<a id="Xromera2024mathematical"></a>[17]    </span>Bernardino     Romera-Paredes,     Mohammadamin     Barekatain,
+    Alexander Novikov, Matej Balog, M Pawan Kumar, Emilien Dupont,
+    Francisco JR Ruiz, Jordan S Ellenberg, Pengming Wang, Omar Fawzi,
+    et al. 2024.  Mathematical discoveries from program search with large
+    language models. <em>Nature </em>625, 7995 (2024), 468–475.
+    </p>
+<p><span class="reference-number">
+<a id="Xsharma2024towards"></a>[18]    </span>Mrinank  Sharma,  Meg  Tong,  Tomasz  Korbak,  David  Duvenaud,
+    Amanda                Askell,                Samuel R.                Bowman,
+    Esin  DURMUS,  Zac  Hatfield-Dodds,  Scott R  Johnston,  Shauna M
+    Kravec, Timothy Maxwell, Sam McCandlish, Kamal Ndousse, Oliver
+    Rausch, Nicholas Schiefer, Da Yan, Miranda Zhang, and Ethan Perez.
+    2024.   Towards  Understanding  Sycophancy  in  Language  Models.  In
+    <em>The Twelfth International Conference on Learning Representations</em>.   
+<a class="url" href="https://openreview.net/forum?id=tvhaxkMKAn"><code>https://openreview.net/forum?id=tvhaxkMKAn</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xtanguy-etal-2025-human"></a>[19]    </span>Cazalets  Tanguy,  Ruben  Janssens,  Tony  Belpaeme,  and  Joni
+    Dambre. 2025. Human Alignment: How Much Do We Adapt to LLMs?.
+    In  <em>Proceedings  of  the  63rd  Annual  Meeting  of  the  Association  for
+    Computational Linguistics (Volume 2: Short Papers)</em>, Wanxiang Che,
+    Joyce  Nabende,  Ekaterina  Shutova,  and  Mohammad Taher  Pilehvar
+    (Eds.).  Association  for  Computational  Linguistics,  Vienna,  Austria,
+    603–613.   <a href="https://doi.org/10.18653/v1/2025.acl-short.47">doi:<code>10.18653/v1/2025.acl-short.47</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xtsoi2026coadaptive"></a>[20]    </span>Nathan Tsoi, Eric Hsiung, Masayuki Yamazaki, Swarat Chaudhuri,
+    Peter Stone, and Joydeep Biswas. 2026.  Coadaptive Value Alignment.
+    In <em>Proc. of the 25th International Conference on Autonomous Agents
+    and Multiagent Systems</em>. 3916–3920.
+                                                                     
+
+                                                                     
+    </p>
+<p><span class="reference-number">
+<a id="Xtwist-etal-2026-study"></a>[21]    </span>Lukas  Twist,  Mark  Harman,  Don  Syme,  Joost  Noppen,  Helen
+    Yannakoudakis,  Detlef  Nauck,  and  Jie M.  Zhang.  2026.    A  Study
+    of  LLMs’  Preferences  for  Libraries  and  Programming  Languages.
+    In  <em>Findings  of  the  Association  for  Computational  Linguistics:  ACL
+    2026</em>,  Maria  Liakata,  Viviane P.  Moreira,  Jiajun  Zhang,  and  David
+    Jurgens (Eds.). Association for Computational Linguistics, San Diego,
+    California,  United  States,  331–351.      <a href="https://doi.org/10.18653/v1/2026.findings-acl.15">doi:<code>10.18653/v1/2026.findings-acl.15</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xweng2026groupevolving"></a>[22]    </span>Zhaotian Weng, Antonis Antoniades, Deepak Nathani, Zhen Zhang,
+    Sophia Xiao Pu, and Xin Eric Wang. 2026.  Group-Evolving Agents:
+    Open-Ended                                                      Self-Improvement
+    via Experience Sharing. In <em>Third Conference on Language Modeling</em>.   
+<a class="url" href="https://openreview.net/forum?id=MqMgZhYefc"><code>https://openreview.net/forum?id=MqMgZhYefc</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xwijk2025rebench"></a>[23]    </span>Hjalmar  Wijk,  Tao Roa  Lin,  Joel  Becker,  Sami  Jawhar,  Neev
+    Parikh, Thomas Broadley, Lawrence Chan, Michael Chen, Joshua M
+    Clymer, Jai Dhyani, Elena Ericheva, Katharyn Garcia, Brian Goodrich,
+    Nikola Jurkovic, Megan Kinniment, Aron Lajko, Seraphina Nix, Lucas
+    Jun Koba  Sato,  William  Saunders,  Maksym  Taran,  Ben  West,  and
+    Elizabeth  Barnes.  2025.    RE-Bench:  Evaluating  Frontier  AI  R&amp;D
+    Capabilities  of  Language  Model  Agents  against  Human  Experts.
+    In  <em>Forty-second  International  Conference  on  Machine  Learning</em>.     
+<a class="url" href="https://openreview.net/forum?id=3rB0bVU6z6"><code>https://openreview.net/forum?id=3rB0bVU6z6</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xxia2026rrsi"></a>[24]    </span>Peng Xia, Rujun Han, Zifeng Wang, Yanfei Chen, Yufan Zhuang,
+    Yoonho Lee, Chengsong Huang, Han Yu, Zhongying CuiZhu, Yifei Ming,
+    Huaxiu Yao, Burak Gokturk, Tomas Pfister, and Chen-Yu Lee. 2026.
+    RRSI:  Regularized  Recursive  Self-Improvement  of  Agent  Harnesses.
+    arXiv:2609.24972 [cs.LG]  <a class="url" href="https://arxiv.org/abs/2609.24972"><code>https://arxiv.org/abs/2609.24972</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xxiao2025environmental"></a>[25]    </span>Tianqi Xiao, Francesco Fuso Nerini, H Damon Matthews, Massimo
+    Tavoni,  and  Fengqi  You.  2025.   Environmental  impact  and  net-zero
+    pathways  for  sustainable  artificial  intelligence  servers  in  the  USA.
+    <em>Nature Sustainability </em>8, 12 (2025), 1541–1553.
+    </p>
+<p><span class="reference-number">
+<a id="Xxu-etal-2025-nuclear"></a>[26]    </span>Rongwu   Xu,   Xiaojian   Li,   Shuo   Chen,   and   Wei   Xu.   2025.
+    Nuclear Deployed!: Analyzing Catastrophic Risks in Decision-making
+    of  Autonomous  LLM  Agents.  In  <em>Findings  of  the  Association  for
+    Computational Linguistics: ACL 2025</em>, Wanxiang Che, Joyce Nabende,
+    Ekaterina Shutova, and Mohammad Taher Pilehvar (Eds.). Association
+    for  Computational  Linguistics,  Vienna,  Austria,  1226–1310.      <a href="https://doi.org/10.18653/v1/2025.findings-acl.67">doi:<code>10.18653/v1/2025.findings-acl.67</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xyang2024sweagent"></a>[27]    </span>John  Yang,  Carlos E  Jimenez,  Alexander  Wettig,  Kilian  Lieret,
+    Shunyu Yao, Karthik R Narasimhan, and Ofir Press. 2024. SWE-agent:
+    Agent-Computer Interfaces Enable Automated Software Engineering. In
+    <em>The Thirty-eighth Annual Conference on Neural Information Processing
+    Systems</em>.  <a class="url" href="https://openreview.net/forum?id=mXpq6ut8J3"><code>https://openreview.net/forum?id=mXpq6ut8J3</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xyao2023react"></a>[28]    </span>Shunyu             Yao,             Jeffrey             Zhao,             Dian
+    Yu, Nan Du, Izhak Shafran, Karthik R Narasimhan, and Yuan Cao.
+    2023.  ReAct: Synergizing Reasoning and Acting in Language Models.
+    In <em>The Eleventh International Conference on Learning Representations</em>.
+    <a class="url" href="https://openreview.net/forum?id=WE_vluYUL-X"><code>https://openreview.net/forum?id=WE_vluYUL-X</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xzhang2026darwin"></a>[29]    </span>Jenny Zhang, Shengran Hu, Cong Lu, Robert Tjarko Lange, and
+    Jeff Clune. 2026.  Darwin Gödel Machine: Open-Ended Evolution of
+    Self-Improving Agents. In <em>The Fourteenth International Conference on
+    Learning           Representations</em>.                                                
+<a class="url" href="https://openreview.net/forum?id=pUpzQZTvGY"><code>https://openreview.net/forum?id=pUpzQZTvGY</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xzhao2025speed"></a>[30]    </span>Bingchen Zhao, Despoina Magka, Minqi Jiang, Xian Li, Roberta
+    Raileanu,  Tatiana  Shavrina,  Jean-Christophe  Gagnon-Audet,  Kelvin
+    Niu, Shagun Sodhani, Michael Shvartsman, Andrei Lupu, Alisia Lupidi,
+    Karen Hambardzumyan, Martin Josifoski, Edan Toledo, Thomas Foster,
+    Lucia Cipolina Kun, Derek Dunfield, Abhishek Charnalia, Alexander
+    Miller,  Oisin  Mac Aodha,  Jakob  Foerster,  and  Yoram  Bachrach.
+    2025.   The Automated LLM Speedrunning Benchmark: Reproducing
+    NanoGPT Improvements. In <em>Advances in Neural Information Processing
+    Systems</em>,  D. Belgrave,  C. Zhang,  H. Lin,  R. Pascanu,  P. Koniusz,
+    M. Ghassemi, and N. Chen (Eds.), Vol. 38, Main Conference. Curran
+    Associates, Inc.  <a href="https://doi.org/10.52202/085713-0928">doi:<code>10.52202/085713-0928</code></a>
+</p>
+<p><span class="reference-number">
+<a id="Xzhou2026rsicontrolaimodels"></a>[31]    </span>
+    Kaiwen Zhou and Udari Madhushani Sehwag. 2026. RSI Control: Can
+    AI Models Perform Covert Sabotage in the Self-Improvement Process?
+    arXiv:2610.27735 [cs.AI]  <a class="url" href="https://arxiv.org/abs/2610.27735"><code>https://arxiv.org/abs/2610.27735</code></a>
+</p>
+</div></section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -114,6 +114,25 @@
       box-shadow: 0 10px 26px rgba(0,0,0,0.10);
     }
 
+    .personal-gallery {
+      column-count: 2;
+      column-gap: 1rem;
+    }
+
+    .personal-gallery > .card {
+      display: inline-block;
+      width: 100%;
+      margin: 0 0 1rem;
+      break-inside: avoid;
+      vertical-align: top;
+    }
+
+    @media (max-width: 575.98px) {
+      .personal-gallery {
+        column-count: 1;
+      }
+    }
+
     .card-title {
       font-weight: 600;
       color: var(--text-dark);
@@ -154,7 +173,7 @@
     <div class="profile-info">
       <h2>Yu Cui</h2>
       <div class="contact-info">
-        Email: cuiyu@bit.edu.cn
+        Email: yu_cui_bit@163.com
       </div>
     </div>
   </div>
@@ -165,7 +184,7 @@
       <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#home">Research</button>
     </li>
     <li class="nav-item">
-      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#service">Service</button>
+      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#blog">Blog</button>
     </li>
     <li class="nav-item">
       <button class="nav-link" data-bs-toggle="tab" data-bs-target="#life">Thoughts</button>
@@ -181,7 +200,7 @@
     <div class="tab-pane fade show active" id="home">
       <h5>About Me</h5>
       <p>
-        I am Yu Cui, a humorous AI researcher, advised by <a href="https://bchainzhang.github.io/" target="_blank">Haibin Zhang</a> and <a href="https://fififish.github.io/sisiduan/" target="_blank">Sisi Duan</a>. My research interests include LLM Inference Optimization, Agent Harness, and AI Safety.
+        I am Yu Cui, a humorous AI researcher, advised by <a href="https://bchainzhang.github.io/" target="_blank">Haibin Zhang</a> and <a href="https://fififish.github.io/sisiduan/" target="_blank">Sisi Duan</a>. My research interests include LLM Inference Optimization, Agent Harness, AI Safety, and Distributed Cryptography.
       </p>
       <p>
         I also lead a 15-member research team, with members primarily from Tsinghua University, Beijing Institute of Technology, University of Chinese Academy of Sciences, and Beijing University of Technology. We seek to explore and pursue research that creates practical value and meaningful impact in the real world, particularly in industry.
@@ -306,17 +325,21 @@
 
     </div>
 
-    <!-- Service -->
-    <div class="tab-pane fade" id="service">
-      <h5>Reviewer</h5>
+    <!-- Blog -->
+    <div class="tab-pane fade" id="blog">
+      <h5>Blog</h5>
       <div class="card">
         <div class="card-body">
-          <p class="mb-0">2027: AAAI, AAAI-AIA</p>
+          <h6 class="card-title mb-2"><a href="blog/pcr/index.html">PCR — Prefill Computation Reuse</a></h6>
+          <p class="mb-3">PCR provides a mechanism for reusing native inference computation, enabling auxiliary tasks to directly consume intermediate results produced during inference, thereby avoiding redundant recomputation while preserving the numerical behavior of the primary inference path.</p>
+          <a href="blog/pcr/index.html" class="btn btn-sm btn-outline-primary">Read article &rarr;</a>
         </div>
       </div>
       <div class="card">
         <div class="card-body">
-          <p class="mb-0">2026: ACL ARR</p>
+          <h6 class="card-title mb-2"><a href="blog/are-humans-becoming-infrastructure-for-ai-agent-liveness/index.html">Are Humans Becoming Infrastructure for AI Agent Liveness?</a></h6>
+          <p class="mb-3">From the perspective of AI agents, could humans gradually become infrastructure that sustains their continued existence?</p>
+          <a href="blog/are-humans-becoming-infrastructure-for-ai-agent-liveness/index.html" class="btn btn-sm btn-outline-primary">Read article &rarr;</a>
         </div>
       </div>
     </div>
@@ -361,139 +384,171 @@
       <p class="lead mb-1" style="font-style: italic;">读想读的书，走想走的路。</p>
       <p class="text-muted mb-4">Read the books I want to read, walk the paths I want to walk.</p>
 
-      <div class="row">
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="云与海-北京密云尖岩北山栈道-202609.jpg" alt="云与海" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">云与海</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+      <ul class="nav nav-pills mb-4" id="photographyTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="photography-nature-tab" data-bs-toggle="tab" data-bs-target="#photography-nature" type="button" role="tab" aria-controls="photography-nature" aria-selected="true">天地</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="photography-self-tab" data-bs-toggle="tab" data-bs-target="#photography-self" type="button" role="tab" aria-controls="photography-self" aria-selected="false">吾</button>
+        </li>
+      </ul>
+
+      <div class="tab-content pt-0">
+        <div class="tab-pane fade show active" id="photography-nature" role="tabpanel" aria-labelledby="photography-nature-tab">
+          <div class="row">
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/云与海-北京密云尖岩北山栈道-202609.jpg" alt="云与海" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">云与海</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/海-北京密云尖岩北山栈道-202609.jpg" alt="海" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">海</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/海中云-北京密云尖岩北山栈道-202609.jpg" alt="海中云" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">海中云</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/远方-北京密云尖岩北山栈道-202609.jpg" alt="远方" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">远方</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/一隅-北京密云尖岩北山栈道-202609.JPG" alt="一隅" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">一隅</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/云下山-北京密云尖岩北山栈道-202609.JPG" alt="云下山" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">云下山</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/年轮-北京百望山-202609.JPG" alt="年轮" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">年轮</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京百望山</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/我和向日葵-北京飞鸟与鸣虫农场-202609.JPG" alt="我和向日葵" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">我和向日葵</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京飞鸟与鸣虫农场</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/靠近青苔-北京百望山-202609.JPG" alt="靠近青苔" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">靠近青苔</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京百望山</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/被网住的光-北京鹫峰-202609.jpg" alt="被网住的光" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">被网住的光</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京鹫峰</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/眺望-北京鹫峰-202609.jpg" alt="眺望" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">眺望</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京鹫峰</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/黑蜘蛛-北京阳台山-202609.jpg" alt="黑蜘蛛" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">黑蜘蛛</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京阳台山</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/蜘蛛-北京阳台山-202609.jpg" alt="蜘蛛" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">蜘蛛</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京阳台山</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/云雾-北京百望山-202608.jpg" alt="云雾" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">云雾</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-08 &mdash; 北京百望山</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="images/天地/云-北京百望山-202608.jpg" alt="云" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
+                <div class="card-body">
+                  <h6 class="card-title mb-1">云</h6>
+                  <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-08 &mdash; 北京百望山</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="海-北京密云尖岩北山栈道-202609.jpg" alt="海" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">海</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+        <div class="tab-pane fade" id="photography-self" role="tabpanel" aria-labelledby="photography-self-tab">
+          <div class="personal-gallery">
+            <div class="card">
+              <img src="images/吾/1.jpg" alt="个人照片 1" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this.src)">
             </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="海中云-北京密云尖岩北山栈道-202609.jpg" alt="海中云" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">海中云</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+            <div class="card">
+              <img src="images/吾/2.jpg" alt="个人照片 2" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this.src)">
             </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="远方-北京密云尖岩北山栈道-202609.jpg" alt="远方" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">远方</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+            <div class="card">
+              <img src="images/吾/3.jpg" alt="个人照片 3" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this.src)">
             </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="一隅-北京密云尖岩北山栈道-202609.JPG" alt="一隅" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">一隅</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
+            <div class="card">
+              <img src="images/吾/4.jpg" alt="个人照片 4" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this.src)">
             </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="云下山-北京密云尖岩北山栈道-202609.JPG" alt="云下山" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">云下山</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京密云尖岩北山栈道</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="年轮-北京百望山-202609.JPG" alt="年轮" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">年轮</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京百望山</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="我和向日葵-北京飞鸟与鸣虫农场-202609.JPG" alt="我和向日葵" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">我和向日葵</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京飞鸟与鸣虫农场</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="靠近青苔-北京百望山-202609.JPG" alt="靠近青苔" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">靠近青苔</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京百望山</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="被网住的光-北京鹫峰-202609.jpg" alt="被网住的光" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">被网住的光</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京鹫峰</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="眺望-北京鹫峰-202609.jpg" alt="眺望" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">眺望</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京鹫峰</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="黑蜘蛛-北京阳台山-202609.jpg" alt="黑蜘蛛" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">黑蜘蛛</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京阳台山</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="蜘蛛-北京阳台山-202609.jpg" alt="蜘蛛" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">蜘蛛</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-09 &mdash; 北京阳台山</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="云雾-北京百望山-202608.jpg" alt="云雾" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">云雾</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-08 &mdash; 北京百望山</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 mb-3">
-          <div class="card">
-            <img src="云-北京百望山-202608.jpg" alt="云" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0; cursor: pointer;" onclick="openLightbox(this.src)">
-            <div class="card-body">
-              <h6 class="card-title mb-1">云</h6>
-              <p class="mb-0 text-muted" style="font-size: 0.85rem;">2026-08 &mdash; 北京百望山</p>
+            <div class="card">
+              <img src="images/吾/5.jpg" alt="个人照片 5" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; border-radius: 12px; cursor: pointer;" onclick="openLightbox(this.src)">
             </div>
           </div>
         </div>
@@ -521,5 +576,12 @@ function closeLightbox() {
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const initialTab = Array.from(document.querySelectorAll('#mainTab [data-bs-toggle="tab"]'))
+  .find(button => button.dataset.bsTarget === window.location.hash);
+if (initialTab && window.bootstrap) {
+  bootstrap.Tab.getOrCreateInstance(initialTab).show();
+}
+</script>
 </body>
 </html>
